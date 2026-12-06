@@ -255,7 +255,7 @@ class PDFMatchReport implements ModuleInterface
           if (1 && $FILLED) {
                     $t = ${"team$i"};
                     $pdf->SetFont('Tahoma','',7);
-                    $statsstr = sprintf('CTV: %uk - ReRolls: %u - Apothecary: %u - Dedicated Fans: %u - Assistant Coaches: %u - Cheerleaders: %u - Played: %u - Win pct.: %1.0f - ELO: %1.0f - CAS inflicted: %u', $t->tv/1000, $t->rerolls,$t->apothecary,$t->rg_ff,$t->ass_coaches,$t->cheerleaders,$t->mv_played,$t->rg_win_pct, $t->rg_elo, $t->mv_cas);
+                    $statsstr = sprintf('CTV: %uk - Treasury: %sk - ReRolls: %u - Apo: %u - Ded. Fans: %u - Asst. Coaches: %u - Cheerleaders: %u - Played: %u - Win %%: %1.0f - ELO: %1.0f - CAS: %u', $t->tv/1000, $t->treasury/1000, $t->rerolls,$t->apothecary,$t->rg_ff,$t->ass_coaches,$t->cheerleaders,$t->mv_played,$t->rg_win_pct, $t->rg_elo, $t->mv_cas);
                     $pdf->Cell(250, $h, '    '.$statsstr, 0, 0, 'L', false, '');
             }
 

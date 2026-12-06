@@ -11,7 +11,7 @@ class Team_HTMLOUT extends Team
 		*/
 		list($sel_node, $sel_node_id, $sel_state, $sel_race, $sel_format) = HTMLOUT::nodeSelector(array('race' => true, 'state' => true, 'format' => true));
 		$ALL_TIME = ($sel_node === false && $sel_node_id === false);
-		$fields = '_RRP AS "team_id", owned_by_coach_id, f_race_id, teams.name AS "tname", f_cname, f_rname, tv, teams.rdy AS "rdy", teams.retired AS "retired", teams.format AS "format"';
+		$fields = '_RRP AS "team_id", owned_by_coach_id, f_race_id, teams.name AS "tname", f_cname, f_rname, tv, teams.rdy AS "rdy", teams.retired AS "retired", teams.redraft AS "redraft", teams.format AS "format"';
 		$where = array();
 		if ($sel_state == T_STATE_ACTIVE) $where[] = 'teams.rdy IS TRUE AND teams.retired IS FALSE';
 		if ($sel_race != T_RACE_ALL) 	  $where[] = "teams.f_race_id = $sel_race";
@@ -63,7 +63,7 @@ class Team_HTMLOUT extends Team
 			$t->format = $lng->getTrn('common/'.strtolower($t->format));
 			$retired = $t->retired;
 			$t->retired = ($t->retired) ? '<b>'.$lng->getTrn('common/yes').'</b>' : $lng->getTrn('common/no');
-			$t->rdy = ($t->rdy && !$retired) ? '<font color="green">'.$lng->getTrn('common/yes').'</font>' : '<font color="red">'.$lng->getTrn('common/no').'</font>';
+			$t->rdy = ($t->rdy && !$retired) ? '<font color="green">'.$lng->getTrn('common/yes').'</font>' : '<font color="red">'.(($t->redraft && !$retired) ? $lng->getTrn('common/redraftrequired') : $lng->getTrn('common/no')).'</font>';
 			$t->f_rname = $lng->getTrn('race/'.strtolower(str_replace(' ','', $t->f_rname)));
 			$teams[] = $t;
 		}
@@ -315,6 +315,7 @@ class Team_HTMLOUT extends Team
 			case 'drop_goods':      status($team->drop($_POST['thing'])); break;
 			case 'ready_state':     status($team->setReady(isset($_POST['bool']))); break;
 			case 'retire':          status(isset($_POST['bool']) && $team->setRetired(true)); break;
+			case 'redraft_set':     status(isset($_POST['bool']) && $team->setRedraft(true)); break;
 			case 'delete':          status(isset($_POST['bool']) && $team->delete()); break;
 			case 'skill':
 				$type = null;
@@ -549,6 +550,7 @@ class Team_HTMLOUT extends Team
 				case 'resetleague': status($team->resetLeague()); break;
 				case 'resetrule': status($team->resetRule()); break;
 				case 'resetcaptain': status($team->resetCaptain()); break;
+				case 'redraft_admin': status($team->setRedraft(isset($_POST['bool']))); break;
 				case 'transferteam': status($team->setOwnership($_POST['coachname'])); break;
 			}
 		}
@@ -1078,7 +1080,7 @@ class Team_HTMLOUT extends Team
 		 ******************************/
 		// SECURITY: team names are free-form user input, never validated - escape before display
 		// (the "(Retired)" suffix is our own trusted markup, left unescaped so the <font> tag works).
-		title(htmlspecialchars($team->name) . (($team->is_retired) ? ' <font color="red"> (Retired)</font>' : ''));
+		title(htmlspecialchars($team->name) . (($team->is_retired) ? ' <font color="red"> (Retired)</font>' : '') . (($team->redraft && !$team->is_retired) ? ' <font color="red"> ('.$lng->getTrn('common/redraftrequired').')</font>' : ''));
 		$allowEdit = (isset($coach) && $coach)
 			? $coach->isMyTeam($team->team_id) || $coach->mayManageObj(T_OBJ_TEAM, $team->team_id)
 			: false;
@@ -1462,7 +1464,7 @@ class Team_HTMLOUT extends Team
 					?>
 					<tr>
 						<td><?php echo $lng->getTrn('common/ready');?></td>
-						<td><?php echo ($team->rdy) ? $lng->getTrn('common/yes') : $lng->getTrn('common/no'); ?></td>
+						<td><?php echo ($team->rdy) ? $lng->getTrn('common/yes') : (($team->redraft) ? '<font color="red">'.$lng->getTrn('common/redraftrequired').'</font>' : $lng->getTrn('common/no')); ?></td>
 					</tr>
 					<tr>
 						<td>TV</td>
@@ -1599,6 +1601,7 @@ class Team_HTMLOUT extends Team
 							'resetrule'         => $lng->getTrn($base.'/box_admin/resetrule'),
 							'resetcaptain'      => $lng->getTrn($base.'/box_admin/resetcaptain'),
 							'transferteam'      => $lng->getTrn($base.'/box_admin/transferteam'),
+							'redraft'           => $lng->getTrn($base.'/box_admin/redraft'),
 							'removeNiggle'      => $lng->getTrn($base.'/box_admin/removeNiggle'),
 							'addniggle'      	=> $lng->getTrn($base.'/box_admin/addniggle'),
 							'removeMNG'      	=> $lng->getTrn($base.'/box_admin/removeMNG'),
@@ -1617,15 +1620,17 @@ class Team_HTMLOUT extends Team
 						<form method="POST" name="menu_admintools_form">
 							<select name="menu_admintools" onchange="document.menu_admintools_form.submit();">
 						<?php
+						// Options shown under the "Redraft actions" group (in $admin_tools order); everything else is listed above it.
+						$redraft_actions = array('redraft', 'removeNiggle', 'addniggle', 'removeMNG', 'removenegastat');
 						foreach ($admin_tools as $opt => $desc)
-						if ($opt != 'removeNiggle' && $opt != 'addniggle' && $opt != 'removeMNG' && $opt != 'removenegastat') {
+						if (!in_array($opt, $redraft_actions)) {
 									echo "<option value='$opt'" . ($_POST['menu_admintools'] == $opt ? 'SELECTED' : '') . ">$desc</option>";
 						}
 						?>
-						<OPTGROUP LABEL='Redraft actions'>
+						<OPTGROUP LABEL='<?php echo htmlspecialchars($lng->getTrn('profile/team/box_admin/redraftactions'), ENT_QUOTES);?>'>
 						<?php
 						foreach ($admin_tools as $opt => $desc)
-						if ($opt == 'removeNiggle' || $opt == 'addniggle' || $opt == 'removeMNG' || $opt == 'removenegastat') {
+						if (in_array($opt, $redraft_actions)) {
 									echo "<option value='$opt'" . ($_POST['menu_admintools'] == $opt ? 'SELECTED' : '') . ">$desc</option>";
 						}
 						?>
@@ -1756,6 +1761,18 @@ class Team_HTMLOUT extends Team
 									echo $lng->getTrn('profile/team/box_admin/desc/resetcaptain');
 									?>
 									<input type="hidden" name="type" value="resetcaptain">
+									<?php
+									break;
+								/***************
+								 * Redraft Required (set or clear)
+								 ***************/
+								case 'redraft':
+									echo $lng->getTrn('profile/team/box_admin/desc/redraft');
+									?>
+									<hr><br>
+									<?php echo $lng->getTrn('common/redraftrequired');?>
+									<input type="checkbox" name="bool" value="1" <?php echo ($team->redraft) ? 'CHECKED' : '';?>>
+									<input type="hidden" name="type" value="redraft_admin">
 									<?php
 									break;
 								/***************
@@ -2321,6 +2338,7 @@ class Team_HTMLOUT extends Team
 					'buy_goods'         => $lng->getTrn($base.'/box_tm/buy_goods'),
 					'drop_goods'        => $lng->getTrn($base.'/box_tm/drop_goods'),
 					'ready_state'       => $lng->getTrn($base.'/box_tm/ready_state'),
+					'redraft'           => $lng->getTrn($base.'/box_tm/redraft'),
 					'retire'            => $lng->getTrn($base.'/box_tm/retire'),
 					'delete'            => $lng->getTrn($base.'/box_tm/delete'),
 				);				
@@ -2369,7 +2387,11 @@ class Team_HTMLOUT extends Team
 			}
 			# If one of these are selected from the menu, a JavaScript confirm prompt is displayed before submitting.
 			# Note: Don't add "hire_player" here - players may be un-bought if not having played any games.
-			$tmange_confirm = array('hire_journeyman', 'fire_player', 'buy_goods', 'drop_goods','retire_player','select_league','select_rule','select_captain','random_skill','random_stat');
+			# Redraft Required: once set, only an admin can clear it (Admin tools box), so hide the coach option.
+			if ($team->redraft) {
+				unset($tmanage['redraft']);
+			}
+			$tmange_confirm = array('redraft','hire_journeyman', 'fire_player', 'buy_goods', 'drop_goods','retire_player','select_league','select_rule','select_captain','random_skill','random_stat');
 			// Set default choice.
 			if (!isset($_POST['menu_tmanage'])) {
 				reset($tmanage);
@@ -3678,9 +3700,27 @@ class Team_HTMLOUT extends Team
 					echo $lng->getTrn('profile/team/box_tm/desc/ready_state');
 					?>
 					<hr><br>
-					<?php echo $lng->getTrn('profile/team/box_tm/fdescs/teamready');?>
-					<input type="checkbox" name="bool" value="1" <?php echo ($team->rdy) ? 'CHECKED' : '';?>>
+					<?php
+					if ($team->redraft) {
+						// Can't be made ready until an admin clears Redraft Required.
+						echo '<font color="red">'.$lng->getTrn('profile/team/box_tm/desc/ready_redraft').'</font><br><br>';
+						$DISABLE = true;
+					}
+					echo $lng->getTrn('profile/team/box_tm/fdescs/teamready');?>
+					<input type="checkbox" name="bool" value="1" <?php echo ($team->rdy) ? 'CHECKED' : '';?> <?php echo ($team->redraft) ? 'DISABLED' : '';?>>
 					<input type="hidden" name="type" value="ready_state">
+					<?php
+					break;
+				/***************
+				 * Redraft Required (coach can set it; only an admin can clear it)
+				 **************/
+				case 'redraft':
+					echo $lng->getTrn('profile/team/box_tm/desc/redraft');
+					?>
+					<hr><br>
+					<?php echo $lng->getTrn('profile/team/box_tm/fdescs/redraft');?>
+					<input type="checkbox" name="bool" value="1">
+					<input type="hidden" name="type" value="redraft_set">
 					<?php
 					break;
 				/***************

@@ -102,6 +102,7 @@ $rules['initial_team_treasury'] = array(	//	0			=>	1000000,	// Amazon
 											//	29			=>	1000000,	// Gnome
 											//	30			=>	1000000,	// Bretonnian
 											//	31			=>	1000000,	// High Elf
+											//	32			=>	1000000,	// Night Goblin
 										);
 
 $settings['standings']['length_players'] = 30;

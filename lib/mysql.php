@@ -72,6 +72,7 @@ $core_tables = array(
         'rdy'               => 'BOOLEAN NOT NULL DEFAULT 1',
         'imported'          => 'BOOLEAN NOT NULL DEFAULT 0',
         'retired'           => 'BOOLEAN NOT NULL DEFAULT 0',
+        'redraft'           => 'BOOLEAN NOT NULL DEFAULT 0',
         'won_0'     => 'SMALLINT UNSIGNED NOT NULL DEFAULT 0',
         'lost_0'    => 'SMALLINT UNSIGNED NOT NULL DEFAULT 0',
         'draw_0'    => 'SMALLINT UNSIGNED NOT NULL DEFAULT 0',

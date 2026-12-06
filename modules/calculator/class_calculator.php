@@ -343,14 +343,16 @@ class Calculator implements ModuleInterface
                     break;
 					
 				case 'other':
+					html += '<label>Dice:</label> ';
+					html += '<select name="actions[' + actionCounter + '][dice]" onchange="updateOtherTargets(this); updateSequencePreview()">';
+					html += '<option value="d6" selected>1xD6</option>';
+					html += '<option value="2d6">2xD6</option>';
+					html += '<option value="d8">1xD8</option>';
+					html += '<option value="d16">1xD16</option>';
+					html += '</select> ';
 					html += '<label>Target Roll:</label> ';
 					html += '<select name="actions[' + actionCounter + '][target]" onchange="updateSequencePreview()">';
-					html += '<option value="6">6+</option>';
-					html += '<option value="5">5+</option>';
-					html += '<option value="4">4+</option>';
-					html += '<option value="3" selected>3+</option>';
-					html += '<option value="2">2+</option>';
-					html += '<option value="1">1+</option>';
+					html += buildOtherTargetOptions('d6', 3);
 					html += '</select> ';
 					html += '<label>Description:</label> ';
 					html += '<input type="text" name="actions[' + actionCounter + '][description]" value="Other" style="width:150px;" onchange="updateSequencePreview()"> ';
@@ -364,6 +366,32 @@ class Calculator implements ModuleInterface
             
             actionCounter++;
             updateSequencePreview();
+        }
+        
+        // "Other" action: target range depends on the dice selected
+        var otherDiceRanges = {
+            'd6':  { min: 1, max: 6 },
+            '2d6': { min: 2, max: 12 },
+            'd8':  { min: 1, max: 8 },
+            'd16': { min: 1, max: 16 }
+        };
+        
+        function buildOtherTargetOptions(dice, selectedTarget) {
+            var range = otherDiceRanges[dice] || otherDiceRanges['d6'];
+            if (isNaN(selectedTarget) || selectedTarget < range.min) selectedTarget = range.min;
+            if (selectedTarget > range.max) selectedTarget = range.max;
+            var opts = '';
+            for (var t = range.max; t >= range.min; t--) {
+                opts += '<option value="' + t + '"' + (t == selectedTarget ? ' selected' : '') + '>' + t + '+</option>';
+            }
+            return opts;
+        }
+        
+        function updateOtherTargets(diceSelect) {
+            var actionDiv = diceSelect.closest('.action-item');
+            var targetSelect = actionDiv.querySelector('select[name*="[target]"]');
+            if (!targetSelect) return;
+            targetSelect.innerHTML = buildOtherTargetOptions(diceSelect.value, parseInt(targetSelect.value));
         }
         
         function rememberAG(select) {
@@ -469,8 +497,10 @@ class Calculator implements ModuleInterface
 					case 'other':
 						var targetSelect = actionDiv.querySelector('select[name*="[target]"]');
 						var descInput = actionDiv.querySelector('input[name*="[description]"]');
+						var otherDiceSelect = actionDiv.querySelector('select[name*="[dice]"]');
 						if (targetSelect && descInput) {
-							displayText += ' (' + descInput.value + ') ' + targetSelect.value + '+';
+							var diceLabel = otherDiceSelect ? otherDiceSelect.options[otherDiceSelect.selectedIndex].text + ' ' : '';
+							displayText += ' (' + descInput.value + ') ' + diceLabel + targetSelect.value + '+';
 						}
 						break;
                 }
@@ -1064,8 +1094,26 @@ class Calculator implements ModuleInterface
 			case 'other':
 				$target = (int)$action['target'];
 				$desc = isset($action['description']) ? $action['description'] : 'Other Action';
-				$baseProb = self::calculateD6($target);
-				$description = htmlspecialchars($desc) . " " . $target . "+";
+				$otherDice = isset($action['dice']) ? $action['dice'] : 'd6';
+				switch ($otherDice) {
+					case '2d6':
+						$baseProb = self::calculate2D6($target);
+						$diceLabel = '2xD6';
+						break;
+					case 'd8':
+						$baseProb = self::calculateDN(8, $target);
+						$diceLabel = '1xD8';
+						break;
+					case 'd16':
+						$baseProb = self::calculateDN(16, $target);
+						$diceLabel = '1xD16';
+						break;
+					default:
+						$baseProb = self::calculateD6($target);
+						$diceLabel = '1xD6';
+						break;
+				}
+				$description = htmlspecialchars($desc) . " " . $diceLabel . " " . $target . "+";
 				// No skills can be used for generic "other" actions
 				break;
         }
@@ -1152,6 +1200,14 @@ class Calculator implements ModuleInterface
         if ($target <= 1) return 1.0;
         if ($target > 6) return 0.0;
         return (7 - $target) / 6.0;
+    }
+    
+    // Single die with $sides faces (D8, D16): chance of rolling $target or higher
+    private static function calculateDN($sides, $target)
+    {
+        if ($target <= 1) return 1.0;
+        if ($target > $sides) return 0.0;
+        return ($sides + 1 - $target) / $sides;
     }
     
     private static function calculate2D6($target)

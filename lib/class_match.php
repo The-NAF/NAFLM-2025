@@ -87,6 +87,7 @@ $T_HATS = array(
 	32 => 'Skink',
 	33 => 'Spite',
 	34 => 'Zoat',
+	35 => 'Squig',
 );
 
 class Match

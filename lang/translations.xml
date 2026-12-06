@@ -186,6 +186,7 @@ For example, english is in <en-GB>, french in <fr-FR>, .......
     <db>DungeonBowl</db>
     <sv>Sevens</sv>
 	
+    <redraftrequired>Redraft Required</redraftrequired>
 </common>
 
 <!-- Link names for menu elements -->
@@ -361,6 +362,7 @@ For example, english is in <en-GB>, french in <fr-FR>, .......
                 <teamready>Team ready?</teamready>
                 <retire>Retire team?</retire>
                 <suredeleteteam>Are you sure you wish to delete this team?</suredeleteteam>
+                <redraft>Redraft required?</redraft>
             </fdescs>
 
             <!-- Favoured of rule selector-->
@@ -417,7 +419,10 @@ For example, english is in <en-GB>, french in <fr-FR>, .......
                 <ready_state> <![CDATA[ This team attribute allows coaches to signal other coaches/teams whether or not this team is interested in playing any matches. ]]> </ready_state>
                 <retire> <![CDATA[ Retire team.<br>Once retired the team is no longer manageable.<br>Admins can un-retire teams. The retirement takes effect immediately, but will first be visible on <b>next page reload</b>. ]]> </retire>
                 <delete> <![CDATA[ Delete team.<br>For the sake of keeping league statistics intact you are not allowed to delete teams which have played matches. The deletion takes effect immediately, but will first be visible on <b>next page reload</b>. ]]> </delete>
+                <redraft> <![CDATA[ Mark this team as needing a redraft.<br>The team is immediately set to not ready and can't be made ready again until an administrator clears Redraft Required.<br>You can't undo this yourself. ]]> </redraft>
+                <ready_redraft>This team is marked Redraft Required. It can't be made ready until an administrator clears it.</ready_redraft>
             </desc>
+                <redraft>Set Redraft Required</redraft>
         </box_tm>
         
         <box_admin>
@@ -461,7 +466,10 @@ For example, english is in <en-GB>, french in <fr-FR>, .......
                 <addniggle> <![CDATA[ Add a niggling injury to a player. ]]> </addniggle>
                 <removeMNG> <![CDATA[ Remove the player's MNG status OR Unretire player.<br><b>WARNING</b>: Cannot be undone! This will alter the last match report and will lock it so it cannot be re-submitted. ]]> </removeMNG>
                 <removenegastat> <![CDATA[ Remove a player's stat injury.<br><b>WARNING</b>: Cannot be undone! ]]> </removenegastat>
+                <redraft> <![CDATA[ Set or clear Redraft Required for this team.<br>Setting it makes the team not ready. Clearing it makes the team ready again. ]]> </redraft>
             </desc>
+                <redraft>Redraft Required (set/clear)</redraft>
+                <redraftactions>Redraft actions</redraftactions>
         </box_admin>
     </team>
 </profile>
@@ -542,6 +550,7 @@ For example, english is in <en-GB>, french in <fr-FR>, .......
         <ir3>IR 3</ir3>
         <inj>Inj</inj>
         <hatred>Hatred</hatred>
+        <hatredselfinjured>Self Injured</hatredselfinjured>
         <ageing>Ageing</ageing>
 
     </report>
@@ -638,6 +647,7 @@ For example, english is in <en-GB>, french in <fr-FR>, .......
 	<imperialnobility>Imperial Nobility</imperialnobility>
     <gnome>Gnome</gnome>
     <bretonnian>Bretonnian</bretonnian>
+    <nightgoblin>Night Goblin</nightgoblin>
 	<!-- Dungeon Bowl Teams -->
 	<collegeoffire>College of Fire</collegeoffire>
 	<collegeofshadow>College of Shadow</collegeofshadow>
@@ -817,6 +827,12 @@ For example, english is in <en-GB>, french in <fr-FR>, .......
     <slannblitzer>Slann Blitzer</slannblitzer>
     <!-- Underworld Denizens -->
 	<!-- Old World Alliance -->
+	<!-- Night Goblin -->
+    <nightgoblinlineman>Night Goblin Lineman</nightgoblinlineman>
+    <squigherder>Squig Herder</squigherder>
+    <squighopper>Squig Hopper</squighopper>
+    <squigwrangler>Squig Wrangler</squigwrangler>
+    <cavesquig>Cave Squig</cavesquig>
 	<!-- Snotling -->
     <snotlinglineman>Snotling Lineman</snotlinglineman>
     <fungusflinga>Fungus Flinga</fungusflinga>
@@ -1017,6 +1033,8 @@ For example, english is in <en-GB>, french in <fr-FR>, .......
     <hatredyhetee>Hatred (Yhetee)</hatredyhetee>
     <hatredzombie>Hatred (Zombie)</hatredzombie>
     <hatredbigguy>Hatred (Big Guy)</hatredbigguy>
+    <squigrage>Squig Rage</squigrage>
+    <squigrestraint>Squig Restraint</squigrestraint>
 </skill>
 
 <skilllist>
@@ -1135,6 +1153,8 @@ For example, english is in <en-GB>, french in <fr-FR>, .......
     <breathefire>Breathe Fire (Active)</breathefire>
     <insignificant>Insignificant* (Passive)</insignificant>
     <unsteady>Unsteady* (Passive)</unsteady>
+    <squigrage>Squig Rage* (Passive)</squigrage>
+    <squigrestraint>Squig Restraint* (Passive)</squigrestraint>
     <hatredx>Hatred (X)* (Passive)</hatredx>
 </skilllist>
 
@@ -1243,6 +1263,8 @@ For example, english is in <en-GB>, french in <fr-FR>, .......
 	<tricksterdesc>Whenever an opposition player attempts to perform a Block Action against this player, or a Special Action that targets this player directly (with the exception of a Block Action caused by the Ball &amp; Chain Special Action), this player may use this Trait. Before determining how many dice are rolled, this player may be removed from the pitch and placed in any other unoccupied square adjacent to the player performing the Action. The Action then takes place as normal. If the player using this Trait is holding the ball and places themselves in the opposition End Zone, the Action will still be fully resolved before any touchdown is resolved. If this player uses this Trait to be placed on the ball, they may attempt to pick it up before any dice are rolled.</tricksterdesc>
 	<twoheadsdesc>This player may apply a +1 modifier to the Agility Test whenever they attempt to Dodge.</twoheadsdesc>
 	<unchannelledfurydesc>Whenever this player is activated, after declaring their Action, they must roll a D6. They may apply a +2 modifier to the roll if they have declared a Block Action or a Blitz Action. On a 4+, the player may perform the declared Action as normal. On a 1-3, this player rages incoherently but nothing really happens. Their activation immediately ends.</unchannelledfurydesc>
+	<squigragedesc>Whenever this player is activated, before declaring their action, they must roll a D6. On a 3+, the player may activate as normal. On a 1-2, the player must declare a Block Action targeting an opposition player they are Marking if able (using the Jump Up Skill if applicable) - they may do this even if they have the Ball &amp; Chain Trait and couldn't normally do so. If the player cannot declare a Block Action against an opposition player, but are adjacent to at least one team-mate, then they may choose an adjacent team-mate to be immediately Knocked Down (this will not cause a Turnover unless the chosen team-mate was holding the ball); this player may then continue their activation as normal. If this player cannot declare a Block Action against an opposition player, is not adjacent to a team-mate, or chooses to not Knock Down a team-mate, then this player becomes Distracted.</squigragedesc>
+	<squigrestraintdesc>Team-mates within 3 squares of a Standing player with this Trait do not roll for their Squig Rage Trait at the start of their activation and may activate as normal.</squigrestraintdesc>
 	<unsteadydesc>This player may not declare Secure the Ball Actions.</unsteadydesc>
 	<verylonglegsdesc>This player may apply a +1 modifier to the Agility Test whenever they attempt to Leap or Jump, and may apply a +2 modifier to the Agility Test whenever they attempt to Intercept the ball. Additionally, this player ignores the Cloud Burster Skill.</verylonglegsdesc>
 	<violentinnovatordesc>If an opposition player suffers a Casualty as a result of a Special Action this player performed, this player will earn Star Player Points for causing a Casualty as appropriate. A player can only have this Skill if they have a Trait that allows them to perform a Special Action.</violentinnovatordesc>
@@ -1547,6 +1569,7 @@ For example, english is in <en-GB>, french in <fr-FR>, .......
 	<spawn>Spawn</spawn>
 	<special>Special</special>
 	<spite>Spite</spite>
+	<squig>Squig</squig>
 	<squirrel>Squirrel</squirrel>
 	<thrall>Thrall</thrall>
 	<thrower>Thrower</thrower>
@@ -1736,6 +1759,7 @@ For example, english is in <en-GB>, french in <fr-FR>, .......
     <db>DungeonBowl</db>
     <sv>Sevens</sv>
 
+    <redraftrequired>Redraft requerido</redraftrequired>
 </common>
 
 <!-- Link names for menu elements -->
@@ -1911,6 +1935,7 @@ For example, english is in <en-GB>, french in <fr-FR>, .......
                 <teamready>¿Equipo disponible?</teamready>
                 <retire>¿Retirar equipo?</retire>
                 <suredeleteteam>¿Estás seguro de que quieres borrar este equipo?</suredeleteteam>
+                <redraft>¿Redraft requerido?</redraft>
             </fdescs>
             
             
@@ -1966,7 +1991,10 @@ For example, english is in <en-GB>, french in <fr-FR>, .......
                 <ready_state> <![CDATA[ Este atributo advierte a otros entrenadores de que el equipo está interesado en jugar partidos. ]]> </ready_state>
                 <retire> <![CDATA[ Retirar equipo.<br>Una vez retirado, no podrás gestionar el equipo.<br>Los administradores pueden traer de vuelta equipos retirados. El retiro tiene efecto inmediato, pero será visible por  primera vez <b>al recargar la página</b>. ]]> </retire>
                 <delete> <![CDATA[ Borrar equipo.<br>Para mantener la integridad de las estadísticas, no se permite borrar equipos que hayan jugado partidos. El borrado tiene efecto inmediato, pero será visible por primera vez <b>al recargar la página</b>. ]]> </delete>
+                <redraft> <![CDATA[ Marca este equipo como pendiente de redraft.<br>El equipo pasa inmediatamente a no estar listo y no podrá volver a estarlo hasta que un administrador quite el Redraft requerido.<br>No podrás deshacerlo tú mismo. ]]> </redraft>
+                <ready_redraft>Este equipo está marcado como Redraft requerido. No puede ponerse como listo hasta que un administrador lo quite.</ready_redraft>
             </desc>
+                <redraft>Marcar Redraft requerido</redraft>
         </box_tm>
         
         <box_admin>
@@ -2010,7 +2038,10 @@ For example, english is in <en-GB>, french in <fr-FR>, .......
     <removeMNG> <![CDATA[ Elimina el estado MNG del jugador O reactiva a un jugador retirado.<br><b>ADVERTENCIA</b>: ¡No se puede deshacer! Esto alterará el último informe de partido y lo bloqueará para que no pueda volver a enviarse. ]]> </removeMNG>
     <removenegastat> <![CDATA[ Elimina una lesión de característica de un jugador.<br><b>ADVERTENCIA</b>: ¡No se puede deshacer! ]]> </removenegastat>
 
+    <redraft> <![CDATA[ Marca o quita Redraft requerido para este equipo.<br>Al marcarlo, el equipo deja de estar listo. Al quitarlo, el equipo vuelve a estar listo. ]]> </redraft>
             </desc>
+    <redraft>Redraft requerido (marcar/quitar)</redraft>
+    <redraftactions>Acciones de redraft</redraftactions>
         </box_admin>
     </team>
 </profile>
@@ -2090,6 +2121,7 @@ For example, english is in <en-GB>, french in <fr-FR>, .......
         <ir2>IR 2</ir2>
         <ir3>IR 3</ir3>
         <inj>Her</inj>    <hatred>Odio</hatred>
+        <hatredselfinjured>Herido por compañero</hatredselfinjured>
     <ageing>Envejecimiento</ageing>
 
         
@@ -2189,6 +2221,7 @@ For example, english is in <en-GB>, french in <fr-FR>, .......
     <imperialnobility>Nobleza Imperial</imperialnobility>
     <gnome>Gnomos</gnome>
     <bretonnian>Bretoniano</bretonnian>
+    <nightgoblin>Goblins Nocturnos</nightgoblin>
     <collegeoffire>Colegio del Fuego</collegeoffire>
     <collegeofshadow>Colegio de las Sombras</collegeofshadow>
     <collegeofmetal>Colegio del Metal</collegeofmetal>
@@ -2282,6 +2315,11 @@ For example, english is in <en-GB>, french in <fr-FR>, .......
     <elfcatcher>Receptor Elfo</elfcatcher>
     <elfblitzer>Blitzer Elfo</elfblitzer>
     <goblinlineman>Línea Goblin</goblinlineman>
+    <nightgoblinlineman>Línea Goblin Nocturno</nightgoblinlineman>
+    <squigherder>Pastor de Squigs</squigherder>
+    <squighopper>Saltador Squig</squighopper>
+    <squigwrangler>Domador de Squigs</squigwrangler>
+    <cavesquig>Squig de las Cavernas</cavesquig>
     <loony>Chiflado</loony>
 <bomma>Bombardero</bomma>
     <pogoer>Pogo</pogoer>
@@ -2599,6 +2637,8 @@ For example, english is in <en-GB>, french in <fr-FR>, .......
     <hatredyhetee>Odio (Yhetee)</hatredyhetee>
     <hatredzombie>Odio (Zombi)</hatredzombie>
     <hatredbigguy>Odio (Grandullón)</hatredbigguy>
+    <squigrage>Furia Squig</squigrage>
+    <squigrestraint>Control de Squigs</squigrestraint>
 
     
     
@@ -2721,6 +2761,8 @@ For example, english is in <en-GB>, french in <fr-FR>, .......
     <breathefire>Aliento de Fuego (Activa)</breathefire>
     <insignificant>Insignificante* (Pasiva)</insignificant>
     <unsteady>Inestable* (Pasiva)</unsteady>
+    <squigrage>Furia Squig* (Pasiva)</squigrage>
+    <squigrestraint>Control de Squigs* (Pasiva)</squigrestraint>
     <hatredx>Odio* (Pasiva)</hatredx>
 </skilllist>
 
@@ -2830,6 +2872,8 @@ For example, english is in <en-GB>, french in <fr-FR>, .......
 	<twoheadsdesc>Este jugador puede aplicar un modificador de +1 a la Prueba de Agilidad siempre que intente Esquivar.</twoheadsdesc>
 	<unchannelledfurydesc>Siempre que este jugador sea activado, tras declarar su Acción, debe tirar un D6. Puede aplicar un modificador de +2 a la tirada si ha declarado una Acción de Bloqueo o una Acción de Blitz. Con un 4+, el jugador puede realizar la Acción declarada con normalidad. Con un 1-3, este jugador se enfurece de forma incoherente pero en realidad no ocurre nada. Su activación termina inmediatamente.</unchannelledfurydesc>
 	<unsteadydesc>Este jugador no puede declarar Acciones de Asegurar el Balón.</unsteadydesc>
+	<squigragedesc>Siempre que este jugador sea activado, antes de declarar su acción, debe tirar un D6. Con un 3+, el jugador puede activarse con normalidad. Con un 1-2, el jugador debe declarar una Acción de Bloqueo dirigida a un jugador rival al que esté Marcando si puede (usando la Habilidad En Pie de un Salto si corresponde); puede hacerlo incluso si tiene el Rasgo Bola con Cadena y normalmente no podría. Si el jugador no puede declarar una Acción de Bloqueo contra un jugador rival, pero está adyacente al menos a un compañero de equipo, puede elegir a un compañero de equipo adyacente para que quede Derribado inmediatamente (esto no provoca una Pérdida de Turno a menos que el compañero de equipo elegido llevara el balón); después, este jugador puede continuar su activación con normalidad. Si este jugador no puede declarar una Acción de Bloqueo contra un jugador rival, no está adyacente a ningún compañero de equipo, o decide no Derribar a un compañero de equipo, queda Distraído.</squigragedesc>
+	<squigrestraintdesc>Los compañeros de equipo que se encuentren a 3 casillas o menos de un jugador En Pie con este Rasgo no tiran por su Rasgo Furia Squig al inicio de su activación y pueden activarse con normalidad.</squigrestraintdesc>
 	<verylonglegsdesc>Este jugador puede aplicar un modificador de +1 a la Prueba de Agilidad siempre que intente Saltar o Brincar, y puede aplicar un modificador de +2 a la Prueba de Agilidad siempre que intente Interceptar el balón. Además, este jugador ignora la Habilidad Rompenubes.</verylonglegsdesc>
 	<violentinnovatordesc>Si un jugador rival sufre una Baja como resultado de una Acción Especial realizada por este jugador, este jugador obtendrá Puntos de Jugador Estrella por causar una Baja según corresponda. Un jugador solo puede tener esta Habilidad si tiene un Rasgo que le permita realizar una Acción Especial.</violentinnovatordesc>
 	<wrestledesc>Cuando este jugador realiza una Acción de Bloqueo, o es el objetivo de una Acción de Bloqueo, si se selecciona el resultado de Ambos Caídos, este jugador puede elegir usar esta Habilidad. Si lo hace, ambos jugadores implicados en la Acción de Bloqueo quedan Colocados Boca Abajo, independientemente de cualquier otra Habilidad que puedan tener.</wrestledesc>
@@ -3171,6 +3215,7 @@ For example, english is in <en-GB>, french in <fr-FR>, .......
 	<spawn>Engendro</spawn>
 	<special>Especial</special>
 	<spite>Spite</spite>
+	<squig>Squig</squig>
 	<squirrel>Ardilla</squirrel>
 	<thrall>Esclavo</thrall>
 	<thrower>Lanzador</thrower>
@@ -3376,6 +3421,7 @@ For example, english is in <en-GB>, french in <fr-FR>, .......
     <!-- <german> -->
     <!-- <french> -->
     <!-- <italian> -->  
+    <redraftrequired>Redraft erforderlich</redraftrequired>
 </common>
     
 <!-- Link names for menu elements -->
@@ -3562,6 +3608,7 @@ For example, english is in <en-GB>, french in <fr-FR>, .......
                 <teamready>Mannschaft bereit?</teamready>
                 <retire>Mannschaft in den Ruhestand versetzen?</retire>
                 <suredeleteteam>Bist du sicher, dass du diese Mannschaft löschen möchtest?</suredeleteteam>
+                <redraft>Redraft erforderlich?</redraft>
             </fdescs>
 
             
@@ -3617,7 +3664,10 @@ For example, english is in <en-GB>, french in <fr-FR>, .......
                 <ready_state> <![CDATA[ Diese Eigenschaft ermöglicht es einem Trainer seine Mannschaft zu kennzeichnen, um anderen Trainern und Mannschaften zu signalisieren, ob man aktuell interessiert ist gegen andere Mannschaften anzutreten. ]]> </ready_state>
                 <retire> <![CDATA[ Mannschaft in den Ruhestand versetzen.<br>Mannschaften, die sich im Ruhestand befinden können nicht mehr am Spielbetrieb teilnehmen oder verändert werden .<br>Admins können Mannschaften aus dem Ruhestand zurück holen. Der Ruhestand tritt umgehend in Kraft, wird aber erst sichtbar wenn die <b>Seite neu geladen</b> wird. ]]> </retire>
                 <delete> <![CDATA[ Mannschaft löschen.<br>For the sake of keeping league statistics intact you are not allowed to delete teams which have played matches. The deletion takes effect immediately, but will first be visible on <b>next page reload</b>. ]]> </delete>
+                <redraft> <![CDATA[ Diese Mannschaft als redraft-pflichtig markieren.<br>Die Mannschaft wird sofort auf nicht bereit gesetzt und kann erst wieder bereit gesetzt werden, wenn ein Admin „Redraft erforderlich“ aufhebt.<br>Du kannst dies nicht selbst rückgängig machen. ]]> </redraft>
+                <ready_redraft>Diese Mannschaft ist als „Redraft erforderlich“ markiert. Sie kann erst bereit gesetzt werden, wenn ein Admin dies aufhebt.</ready_redraft>
             </desc>
+                <redraft>Redraft erforderlich setzen</redraft>
         </box_tm>
         
         <box_admin>
@@ -3665,7 +3715,10 @@ For example, english is in <en-GB>, french in <fr-FR>, .......
 
                 <!-- <ff> -->
                 <!-- <removeNiggle> -->
+    <redraft> <![CDATA[ „Redraft erforderlich“ für diese Mannschaft setzen oder aufheben.<br>Beim Setzen ist die Mannschaft nicht mehr bereit. Beim Aufheben ist sie wieder bereit. ]]> </redraft>
             </desc>
+    <redraft>Redraft erforderlich (setzen/aufheben)</redraft>
+    <redraftactions>Redraft-Aktionen</redraftactions>
         </box_admin>
     </team>
 </profile>
@@ -3746,6 +3799,7 @@ For example, english is in <en-GB>, french in <fr-FR>, .......
     <ir3>VW 3</ir3>
     <inj>Verl.</inj>
     <hatred>Hass</hatred>
+    <hatredselfinjured>Vom Mitspieler verletzt</hatredselfinjured>
     <ageing>Alterung</ageing>
 
         <!--  <usedjourney> -->
@@ -3868,6 +3922,7 @@ For example, english is in <en-GB>, french in <fr-FR>, .......
     <imperialnobility>Kaiserlicher Adel</imperialnobility>
     <gnome>Gnom</gnome>
     <bretonnian>Bretonier</bretonnian>
+    <nightgoblin>Nachtgoblin</nightgoblin>
     <collegeoffire>Kolleg des Feuers</collegeoffire>
     <collegeofshadow>Kolleg des Schattens</collegeofshadow>
     <collegeofmetal>Kolleg des Metalls</collegeofmetal>
@@ -3971,6 +4026,11 @@ For example, english is in <en-GB>, french in <fr-FR>, .......
     <elfcatcher>Elf-Fänger</elfcatcher>
     <elfblitzer>Elf-Blitzer</elfblitzer>
     <goblinlineman>Goblin-Linespieler</goblinlineman>
+    <nightgoblinlineman>Nachtgoblin-Linespieler</nightgoblinlineman>
+    <squigherder>Squig-Treiber</squigherder>
+    <squighopper>Squig-Hüpfer</squighopper>
+    <squigwrangler>Squig-Bändiger</squigwrangler>
+    <cavesquig>Höhlensquig</cavesquig>
     <loony>Verrückter</loony>
     <bomma>Bomma</bomma>
     <ooligan>'Ooligan</ooligan>
@@ -4408,6 +4468,8 @@ For example, english is in <en-GB>, french in <fr-FR>, .......
     <hatredyhetee>Hass (Yeti)</hatredyhetee>
     <hatredzombie>Hass (Zombie)</hatredzombie>
     <hatredbigguy>Hass (Großer Brocken)</hatredbigguy>
+    <squigrage>Squig-Raserei</squigrage>
+    <squigrestraint>Squig-Zügelung</squigrestraint>
 
     
     
@@ -4531,6 +4593,8 @@ For example, english is in <en-GB>, french in <fr-FR>, .......
     <breathefire>Feuer speien (Aktiv)</breathefire>
     <insignificant>Unbedeutend* (Passiv)</insignificant>
     <unsteady>Wacklig* (Passiv)</unsteady>
+    <squigrage>Squig-Raserei* (Passiv)</squigrage>
+    <squigrestraint>Squig-Zügelung* (Passiv)</squigrestraint>
     <hatredx>Hass (X)* (Passiv)</hatredx>
 </skilllist>
 
@@ -4640,6 +4704,8 @@ For example, english is in <en-GB>, french in <fr-FR>, .......
 	<twoheadsdesc>Dieser Spieler kann einen Modifikator von +1 auf den Geschicklichkeitstest anwenden, wann immer er versucht auszuweichen.</twoheadsdesc>
 	<unchannelledfurydesc>Immer wenn dieser Spieler aktiviert wird, muss er nach der Ansage seiner Aktion einen W6 würfeln. Er kann einen Modifikator von +2 auf den Wurf anwenden, wenn er eine Blockaktion oder eine Blitzaktion angesagt hat. Bei einer 4+ kann der Spieler die angesagte Aktion normal durchführen. Bei einer 1-3 tobt dieser Spieler unzusammenhängend, aber es passiert eigentlich nichts. Seine Aktivierung endet sofort.</unchannelledfurydesc>
 	<unsteadydesc>Dieser Spieler darf keine Ball-Sichern-Aktionen ansagen.</unsteadydesc>
+	<squigragedesc>Immer wenn dieser Spieler aktiviert wird, muss er vor der Ansage seiner Aktion einen W6 würfeln. Bei einer 3+ kann sich der Spieler normal aktivieren. Bei einer 1-2 muss der Spieler, falls möglich, eine Blockaktion gegen einen gegnerischen Spieler ansagen, den er deckt (wobei er gegebenenfalls die Fähigkeit Aufspringen einsetzt) – dies darf er selbst dann, wenn er die Eigenschaft Kugel &amp; Kette besitzt und dies normalerweise nicht könnte. Kann der Spieler keine Blockaktion gegen einen gegnerischen Spieler ansagen, grenzt aber an mindestens einen Mitspieler an, darf er einen angrenzenden Mitspieler wählen, der sofort niedergeschlagen wird (dies verursacht keinen Turnover, es sei denn, der gewählte Mitspieler hielt den Ball); danach kann dieser Spieler seine Aktivierung normal fortsetzen. Kann dieser Spieler keine Blockaktion gegen einen gegnerischen Spieler ansagen, grenzt er an keinen Mitspieler an oder entscheidet er sich, keinen Mitspieler niederzuschlagen, wird er abgelenkt.</squigragedesc>
+	<squigrestraintdesc>Mitspieler innerhalb von 3 Feldern um einen stehenden Spieler mit dieser Eigenschaft würfeln zu Beginn ihrer Aktivierung nicht für ihre Eigenschaft Squig-Raserei und können sich normal aktivieren.</squigrestraintdesc>
 	<verylonglegsdesc>Dieser Spieler kann einen Modifikator von +1 auf den Geschicklichkeitstest anwenden, wann immer er versucht zu springen oder zu hüpfen, und kann einen Modifikator von +2 auf den Geschicklichkeitstest anwenden, wann immer er versucht, den Ball abzufangen. Zusätzlich ignoriert dieser Spieler die Fähigkeit Wolkenbrecher.</verylonglegsdesc>
 	<violentinnovatordesc>Erleidet ein gegnerischer Spieler infolge einer von diesem Spieler durchgeführten Spezialaktion einen Spielerausfall, erhält dieser Spieler entsprechend Star-Player-Punkte für das Verursachen eines Spielerausfalls. Ein Spieler kann diese Fähigkeit nur besitzen, wenn er eine Eigenschaft besitzt, die es ihm erlaubt, eine Spezialaktion durchzuführen.</violentinnovatordesc>
 	<wrestledesc>Wenn dieser Spieler eine Blockaktion durchführt oder das Ziel einer Blockaktion ist und das Ergebnis Beide am Boden gewählt wird, kann sich dieser Spieler entscheiden, diese Fähigkeit einzusetzen. Tut er dies, werden beide Spieler in der Blockaktion zu Boden gelegt, unabhängig von etwaigen anderen Fähigkeiten, die sie besitzen mögen.</wrestledesc>
@@ -5031,6 +5097,7 @@ For example, english is in <en-GB>, french in <fr-FR>, .......
 	<spawn>Ausgeburt</spawn>
 	<special>Spezial</special>
 	<spite>Spite</spite>
+	<squig>Squig</squig>
 	<squirrel>Eichhörnchen</squirrel>
 	<thrall>Leibeigener</thrall>
 	<thrower>Werfer</thrower>
@@ -5225,6 +5292,7 @@ For example, english is in <en-GB>, french in <fr-FR>, .......
     <!-- <german> -->
     <!-- <french> -->
     <!-- <italian> -->
+    <redraftrequired>Redraft requis</redraftrequired>
 </common>
 
 <!-- Link names for menu elements -->
@@ -5400,6 +5468,7 @@ For example, english is in <en-GB>, french in <fr-FR>, .......
                 <teamready>Équipe prête ?</teamready>
                 <retire>Mettre l'équipe en retraite ?</retire>
                 <suredeleteteam>Êtes-vous certain de vouloir effacer l\'équipe ?</suredeleteteam>
+                <redraft>Redraft requis ?</redraft>
             </fdescs>
             
             
@@ -5455,7 +5524,10 @@ For example, english is in <en-GB>, french in <fr-FR>, .......
                 <ready_state> Cet attribut d'équipe indique que l'équipe accepte les matchs ou non. </ready_state>
                 <retire> Mettre l'équipe en retraite.&lt;br&gt;Une fois à la retraite, l'équipe n'est plus jouable.&lt;br&gt;Seul l'Administrateur peut remettre l'équipe en service actif. La mise à la retraite est immédiate mais n'apparaîtra qu'au prochain &lt;b&gt;rechargement de l'affichage&lt;/b&gt;. </retire>
                 <delete> Effacer l'équipe.&lt;br&gt;Pour le bien des statistiques, vous ne pouvez plus effacer d'équipe ayant joué un match. L'effacement est immédiat mais n'apparaîtra qu'au prochain &lt;b&gt;rechargement de l'affichage&lt;/b&gt;. </delete>
+                <redraft> <![CDATA[ Indiquer que cette équipe doit faire un redraft.<br>L'équipe passe immédiatement à l'état non prête et ne pourra redevenir prête que lorsqu'un administrateur aura retiré le statut Redraft requis.<br>Vous ne pourrez pas annuler cette action vous-même. ]]> </redraft>
+                <ready_redraft>Cette équipe est marquée Redraft requis. Elle ne peut pas être déclarée prête tant qu'un administrateur n'a pas retiré ce statut.</ready_redraft>
             </desc>
+                <redraft>Marquer Redraft requis</redraft>
         </box_tm>
         
         <box_admin>
@@ -5503,7 +5575,10 @@ For example, english is in <en-GB>, french in <fr-FR>, .......
 
                 <!-- <ff> -->
                 <!-- <removeNiggle> -->
+    <redraft> <![CDATA[ Activer ou retirer le statut Redraft requis pour cette équipe.<br>L'activer rend l'équipe non prête. Le retirer rend l'équipe à nouveau prête. ]]> </redraft>
             </desc>
+    <redraft>Redraft requis (activer/retirer)</redraft>
+    <redraftactions>Actions de redraft</redraftactions>
         </box_admin>
     </team>
 </profile>
@@ -5583,6 +5658,7 @@ For example, english is in <en-GB>, french in <fr-FR>, .......
         <ir2>JEx2</ir2>
         <ir3>JEx3</ir3>
         <inj>Blessure</inj>    <hatred>Haine</hatred>
+        <hatredselfinjured>Blessé par un coéquipier</hatredselfinjured>
     <ageing>Vieillissement</ageing>
 
         
@@ -5690,6 +5766,7 @@ For example, english is in <en-GB>, french in <fr-FR>, .......
     <imperialnobility>Noblesse Impériale</imperialnobility>
     <gnome>Gnome</gnome>
     <bretonnian>Bretonnien</bretonnian>
+    <nightgoblin>Gobelin de la Nuit</nightgoblin>
     <collegeoffire>Collège du Feu</collegeoffire>
     <collegeofshadow>Collège de l'Ombre</collegeofshadow>
     <collegeofmetal>Collège du Métal</collegeofmetal>
@@ -5783,6 +5860,11 @@ For example, english is in <en-GB>, french in <fr-FR>, .......
     <elfcatcher>Receveur Elfe</elfcatcher>
     <elfblitzer>Blitzeur Elfe</elfblitzer>
     <goblinlineman>Trois-quart Gobelin</goblinlineman>
+    <nightgoblinlineman>Trois-quart Gobelin de la Nuit</nightgoblinlineman>
+    <squigherder>Berger de Squigs</squigherder>
+    <squighopper>Sauteur Squig</squighopper>
+    <squigwrangler>Dompteur de Squigs</squigwrangler>
+    <cavesquig>Squig des Cavernes</cavesquig>
     <loony>Barjot</loony>
 <bomma>Bomma</bomma>
     <pogoer>Bâton à ressort</pogoer>
@@ -6100,6 +6182,8 @@ For example, english is in <en-GB>, french in <fr-FR>, .......
     <hatredyhetee>Haine (Yhetee)</hatredyhetee>
     <hatredzombie>Haine (Zombie)</hatredzombie>
     <hatredbigguy>Haine (Grande Brute)</hatredbigguy>
+    <squigrage>Rage de Squig</squigrage>
+    <squigrestraint>Maîtrise des Squigs</squigrestraint>
 
     
     
@@ -6222,6 +6306,8 @@ For example, english is in <en-GB>, french in <fr-FR>, .......
     <breathefire>Souffle Ardent (Active)</breathefire>
     <insignificant>Insignifiant* (Passive)</insignificant>
     <unsteady>Instable* (Passive)</unsteady>
+    <squigrage>Rage de Squig* (Passive)</squigrage>
+    <squigrestraint>Maîtrise des Squigs* (Passive)</squigrestraint>
     <hatredx>Haine (X)* (Passive)</hatredx>
 </skilllist>
 
@@ -6331,6 +6417,8 @@ For example, english is in <en-GB>, french in <fr-FR>, .......
 	<twoheadsdesc>Ce joueur peut appliquer un modificateur de +1 au Test d'Agilité chaque fois qu'il tente d'Esquiver.</twoheadsdesc>
 	<unchannelledfurydesc>Chaque fois que ce joueur est activé, après avoir déclaré son Action, il doit lancer un D6. Il peut appliquer un modificateur de +2 au jet s'il a déclaré une Action de Blocage ou une Action de Blitz. Sur un 4+, le joueur peut effectuer l'Action déclarée normalement. Sur un 1-3, ce joueur se déchaîne de façon incohérente mais il ne se passe en réalité rien. Son activation prend fin immédiatement.</unchannelledfurydesc>
 	<unsteadydesc>Ce joueur ne peut pas déclarer d'Action Sécuriser le Ballon.</unsteadydesc>
+	<squigragedesc>Chaque fois que ce joueur est activé, avant de déclarer son action, il doit lancer un D6. Sur un 3+, le joueur peut s'activer normalement. Sur un 1-2, le joueur doit déclarer une Action de Blocage ciblant un joueur adverse qu'il Marque s'il le peut (en utilisant la Compétence Bond le cas échéant) ; il peut le faire même s'il possède le Trait Chaîne et Boulet et ne pourrait normalement pas le faire. Si le joueur ne peut pas déclarer d'Action de Blocage contre un joueur adverse, mais qu'il est adjacent à au moins un coéquipier, il peut choisir un coéquipier adjacent qui est immédiatement Mis à Terre (cela ne provoque pas de Turnover à moins que le coéquipier choisi ne détienne le ballon) ; ce joueur peut ensuite poursuivre son activation normalement. Si ce joueur ne peut pas déclarer d'Action de Blocage contre un joueur adverse, n'est adjacent à aucun coéquipier, ou choisit de ne pas Mettre à Terre un coéquipier, il devient alors Distrait.</squigragedesc>
+	<squigrestraintdesc>Les coéquipiers situés à 3 cases ou moins d'un joueur Debout possédant ce Trait ne lancent pas de dé pour leur Trait Rage de Squig au début de leur activation et peuvent s'activer normalement.</squigrestraintdesc>
 	<verylonglegsdesc>Ce joueur peut appliquer un modificateur de +1 au Test d'Agilité chaque fois qu'il tente de Sauter ou de Bondir, et peut appliquer un modificateur de +2 au Test d'Agilité chaque fois qu'il tente d'Intercepter le ballon. De plus, ce joueur ignore la Compétence Perce-Nuages.</verylonglegsdesc>
 	<violentinnovatordesc>Si un joueur adverse subit une Perte à la suite d'une Action Spéciale effectuée par ce joueur, ce dernier gagne les Points de Star Player correspondants pour avoir causé une Perte. Un joueur ne peut posséder cette Compétence que s'il possède un Trait lui permettant d'effectuer une Action Spéciale.</violentinnovatordesc>
 	<wrestledesc>Lorsque ce joueur effectue une Action de Blocage, ou est la cible d'une Action de Blocage, si le résultat Les Deux à Terre est sélectionné, ce joueur peut choisir d'utiliser cette Compétence. S'il le fait, les deux joueurs impliqués dans l'Action de Blocage sont Placés à Terre, quelles que soient les autres Compétences qu'ils possèdent.</wrestledesc>
@@ -6673,6 +6761,7 @@ For example, english is in <en-GB>, french in <fr-FR>, .......
 	<spawn>Rejeton</spawn>
 	<special>Spécial</special>
 	<spite>Spite</spite>
+	<squig>Squig</squig>
 	<squirrel>Écureuil</squirrel>
 	<thrall>Esclave</thrall>
 	<thrower>Lanceur</thrower>
@@ -6881,6 +6970,7 @@ For example, english is in <en-GB>, french in <fr-FR>, .......
     <!-- <german> -->
     <!-- <french> -->
     <!-- <italian> -->
+    <redraftrequired>Redraft richiesto</redraftrequired>
 </common>
 
 <!-- Link names for menu elements -->
@@ -7059,6 +7149,7 @@ For example, english is in <en-GB>, french in <fr-FR>, .......
                 <teamready>Squadra Pronta?</teamready>
                 <retire>Ritira squadra?</retire>
                 <suredeleteteam>Sicuro di voler cancellare la squadra?</suredeleteteam>
+                <redraft>Redraft richiesto?</redraft>
             </fdescs>
 
             
@@ -7114,7 +7205,10 @@ For example, english is in <en-GB>, french in <fr-FR>, .......
                 <ready_state> <![CDATA[ Questo attributo permette all'allenatore di segnalare agli altri allenatori/squadre se è interessato o no a disputare una partita. ]]> </ready_state>
                 <retire> <![CDATA[ Disabilita la Squadra.<br>Una volta ritirata la squadra non è più gestibile.<br>Solo gli amministratori possono riabilitare la squadra. Il ritiro ha effetto immediato, ma sarà visibile <b>alla successiva ricarica della pagina</b>. ]]> </retire>
                 <delete> <![CDATA[ Cancella la Squadra.<br>Per mantenere le statistiche, non ti sarà possibile cancellare la squadra una volta che ha giocato una partita. La rimozione ha effetto immediato, ma sarà visibile <b>alla successiva ricarica della pagina</b>. ]]> </delete>
+                <redraft> <![CDATA[ Segna questa squadra come da sottoporre a redraft.<br>La squadra viene subito impostata come non pronta e non potrà tornare pronta finché un amministratore non rimuove Redraft richiesto.<br>Non potrai annullare questa operazione da solo. ]]> </redraft>
+                <ready_redraft>Questa squadra è segnata come Redraft richiesto. Non può essere impostata come pronta finché un amministratore non la rimuove.</ready_redraft>
             </desc>
+                <redraft>Segna Redraft richiesto</redraft>
         </box_tm>
         
         <box_admin>
@@ -7162,7 +7256,10 @@ For example, english is in <en-GB>, french in <fr-FR>, .......
 
                 <!-- <ff> -->
                 <!-- <removeNiggle> -->
+    <redraft> <![CDATA[ Imposta o rimuovi Redraft richiesto per questa squadra.<br>Impostandolo la squadra non è più pronta. Rimuovendolo la squadra torna pronta. ]]> </redraft>
             </desc>
+    <redraft>Redraft richiesto (imposta/rimuovi)</redraft>
+    <redraftactions>Azioni di redraft</redraftactions>
         </box_admin>
     </team>
 </profile>
@@ -7242,6 +7339,7 @@ For example, english is in <en-GB>, french in <fr-FR>, .......
     <ir3>IR 3</ir3>
     <inj>Infortuni</inj>
     <hatred>Odio</hatred>
+    <hatredselfinjured>Ferito da un compagno</hatredselfinjured>
     <ageing>Invecchiamento</ageing>
 
         <!-- <usedjourney> -->
@@ -7360,6 +7458,7 @@ For example, english is in <en-GB>, french in <fr-FR>, .......
     <imperialnobility>Nobiltà Imperiale</imperialnobility>
     <gnome>Gnomo</gnome>
     <bretonnian>Bretonniano</bretonnian>
+    <nightgoblin>Goblin della Notte</nightgoblin>
     <collegeoffire>Collegio del Fuoco</collegeoffire>
     <collegeofshadow>Collegio dell'Ombra</collegeofshadow>
     <collegeofmetal>Collegio del Metallo</collegeofmetal>
@@ -7463,6 +7562,11 @@ For example, english is in <en-GB>, french in <fr-FR>, .......
     <elfcatcher>Ricevitore Elfo</elfcatcher>
     <elfblitzer>Attaccante Elfo</elfblitzer>
     <goblinlineman>Linea Goblin</goblinlineman>
+    <nightgoblinlineman>Linea Goblin della Notte</nightgoblinlineman>
+    <squigherder>Pastore di Squig</squigherder>
+    <squighopper>Saltatore Squig</squighopper>
+    <squigwrangler>Domatore di Squig</squigwrangler>
+    <cavesquig>Squig delle Caverne</cavesquig>
     <loony>Svitato</loony>
     <bomma>Bomma</bomma>
     <ooligan>'Ooligan</ooligan>
@@ -7820,6 +7924,8 @@ For example, english is in <en-GB>, french in <fr-FR>, .......
     <hatredyhetee>Odio (Yeti)</hatredyhetee>
     <hatredzombie>Odio (Zombie)</hatredzombie>
     <hatredbigguy>Odio (Grosso Bruto)</hatredbigguy>
+    <squigrage>Furia Squig</squigrage>
+    <squigrestraint>Controllo degli Squig</squigrestraint>
 
     <!-- General -->
     
@@ -8025,6 +8131,8 @@ For example, english is in <en-GB>, french in <fr-FR>, .......
     <breathefire>Sputafuoco (Attiva)</breathefire>
     <insignificant>Insignificante* (Passiva)</insignificant>
     <unsteady>Instabile* (Passiva)</unsteady>
+    <squigrage>Furia Squig* (Passiva)</squigrage>
+    <squigrestraint>Controllo degli Squig* (Passiva)</squigrestraint>
     <hatredx>Odio (X)* (Passiva)</hatredx>
 </skilllist>
 
@@ -8134,6 +8242,8 @@ For example, english is in <en-GB>, french in <fr-FR>, .......
 	<twoheadsdesc>Questo giocatore può applicare un modificatore di +1 al Test di Agilità ogni volta che tenta di schivare.</twoheadsdesc>
 	<unchannelledfurydesc>Ogni volta che questo giocatore viene attivato, dopo aver dichiarato la propria Azione, deve tirare un D6. Può applicare un modificatore di +2 al tiro se ha dichiarato un'Azione di Blocco o un'Azione di Blitz. Con un 4+, il giocatore può eseguire normalmente l'Azione dichiarata. Con un 1-3, questo giocatore va su tutte le furie senza motivo, ma in realtà non succede nulla. La sua attivazione termina immediatamente.</unchannelledfurydesc>
 	<unsteadydesc>Questo giocatore non può dichiarare Azioni di Messa in Sicurezza della Palla.</unsteadydesc>
+	<squigragedesc>Ogni volta che questo giocatore viene attivato, prima di dichiarare la propria azione deve tirare un D6. Con un 3+, il giocatore può attivarsi normalmente. Con un 1-2, il giocatore deve dichiarare un'Azione di Blocco contro un giocatore avversario che sta marcando, se possibile (usando la Skill Scatto in Piedi se applicabile); può farlo anche se possiede il Tratto Palla &amp; Catena e normalmente non potrebbe. Se il giocatore non può dichiarare un'Azione di Blocco contro un giocatore avversario, ma è adiacente ad almeno un compagno, può scegliere un compagno adiacente che viene immediatamente steso a terra (questo non causa un Turnover a meno che il compagno scelto non tenesse la palla); questo giocatore può poi proseguire normalmente la propria attivazione. Se questo giocatore non può dichiarare un'Azione di Blocco contro un giocatore avversario, non è adiacente a nessun compagno, o sceglie di non stendere a terra un compagno, viene Distratto.</squigragedesc>
+	<squigrestraintdesc>I compagni entro 3 caselle da un giocatore in piedi con questo Tratto non tirano per il loro Tratto Furia Squig all'inizio della loro attivazione e possono attivarsi normalmente.</squigrestraintdesc>
 	<verylonglegsdesc>Questo giocatore può applicare un modificatore di +1 al Test di Agilità ogni volta che tenta di Balzare o Saltare, e può applicare un modificatore di +2 al Test di Agilità ogni volta che tenta di intercettare la palla. Inoltre, questo giocatore ignora la Skill Rompinuvole.</verylonglegsdesc>
 	<violentinnovatordesc>Se un giocatore avversario subisce una Vittima a seguito di un'Azione Speciale eseguita da questo giocatore, questo giocatore guadagnerà i Punti Star Player per aver causato una Vittima come previsto. Un giocatore può possedere questa Skill solo se possiede un Tratto che gli permette di eseguire un'Azione Speciale.</violentinnovatordesc>
 	<wrestledesc>Quando questo giocatore esegue un'Azione di Blocco, o è bersaglio di un'Azione di Blocco, se viene selezionato il risultato Entrambi a Terra, questo giocatore può scegliere di usare questa Skill. Se lo fa, entrambi i giocatori coinvolti nell'Azione di Blocco vengono Messi a Terra, indipendentemente da qualsiasi altra Skill che possano possedere.</wrestledesc>
@@ -8525,6 +8635,7 @@ For example, english is in <en-GB>, french in <fr-FR>, .......
 	<spawn>Progenie</spawn>
 	<special>Speciale</special>
 	<spite>Spite</spite>
+	<squig>Squig</squig>
 	<squirrel>Scoiattolo</squirrel>
 	<thrall>Schiavo</thrall>
 	<thrower>Lanciatore</thrower>

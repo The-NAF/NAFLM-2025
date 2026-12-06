@@ -834,11 +834,15 @@ class Match_HTMLOUT extends Match
 				echo "</td></tr>\n";
 				}
 			foreach (array(1 => $team1, 2 => $team2) as $id => $t) {
-				// Hatred is only ever gained against whoever's actually on the other side of the pitch, so build the
+				// Hatred is usually gained against whoever's actually on the other side of the pitch, so build the
 				// filtered option list once per team from the OPPONENT's roster + any Star Players they've hired for
 				// this match (see _hatredKeywordOptions()) — used for every one of this team's own player rows below.
 				$opponent  = ($id == 1) ? $team2 : $team1;
 				$hatOptions = self::_hatredKeywordOptions($opponent, $m);
+				// Hatred can also be gained when injured by a TEAM-MATE (eg. Throw Team-mate, Animal Savagery), so this team's
+				// own keywords (roster + its hired Stars) are offered too, in a separate "Self Injured" group below the opponent's.
+				// array_diff_key() drops NONE and any keyword the opponent list already offers, so no value appears twice.
+				$hatSelfOptions = array_diff_key(self::_hatredKeywordOptions($t, $m), $hatOptions);
 				?>
 				<div class='tableResponsive'>
 				<table class='common' data-team='<?php echo $id;?>'>
@@ -894,7 +898,7 @@ class Match_HTMLOUT extends Match
 					elseif ($status == MNG)                         {$bgcolor = COLOR_HTML_MNG;             $NORMSTAT = false;}
 					elseif ($p->mayHaveNewSkill())                  {$bgcolor = COLOR_HTML_NEWSKILL;        $NORMSTAT = false;}
 					else {$bgcolor = false;}
-					self::_print_player_row($p->player_id, '<a href="index.php?section=objhandler&type=1&obj=1&obj_id='.$p->player_id.'">'.htmlspecialchars($p->name).'</a>', $p->nr, $lng->getTrn('position/'.strtolower($lng->FilterPosition($p->position))).(($status == MNG) ? '&nbsp;[MNG]' : ''),$bgcolor, $mdat, $DIS || ($status == MNG),$is_sevens, $p->numberOfAchSkill(), $p->value, $hatOptions);
+					self::_print_player_row($p->player_id, '<a href="index.php?section=objhandler&type=1&obj=1&obj_id='.$p->player_id.'">'.htmlspecialchars($p->name).'</a>', $p->nr, $lng->getTrn('position/'.strtolower($lng->FilterPosition($p->position))).(($status == MNG) ? '&nbsp;[MNG]' : ''),$bgcolor, $mdat, $DIS || ($status == MNG),$is_sevens, $p->numberOfAchSkill(), $p->value, $hatOptions, $hatSelfOptions);
 				}
 				echo "</table>\n";
 				echo "<br>\n";
@@ -928,7 +932,7 @@ class Match_HTMLOUT extends Match
 					echo "<div id='t${id}zombie' style='display:none;'>\n";
 					echo "<div class='tableResponsive'>\n";
 					echo "<table class='common' data-team='$id'>\n";
-					self::_print_player_row("t${id}zombie", 'Raised Zombie', '&mdash;', 'Zombie Lineman', false, array(), $DIS, $is_sevens, 0, 0, $hatOptions);
+					self::_print_player_row("t${id}zombie", 'Raised Zombie', '&mdash;', 'Zombie Lineman', false, array(), $DIS, $is_sevens, 0, 0, $hatOptions, $hatSelfOptions);
 					echo "</table>\n";
 					echo "</div>\n";
 					echo "</div>\n";
@@ -941,7 +945,7 @@ class Match_HTMLOUT extends Match
 					echo "<div id='t${id}skeleton' style='display:none;'>\n";
 					echo "<div class='tableResponsive'>\n";
 					echo "<table class='common' data-team='$id'>\n";
-					self::_print_player_row("t${id}skeleton", 'Raised skeleton', '&mdash;', 'Skeleton Lineman', false, array(), $DIS, $is_sevens, 0, 0, $hatOptions);
+					self::_print_player_row("t${id}skeleton", 'Raised skeleton', '&mdash;', 'Skeleton Lineman', false, array(), $DIS, $is_sevens, 0, 0, $hatOptions, $hatSelfOptions);
 					echo "</table>\n";
 					echo "</div>\n";
 					echo "</div>\n";
@@ -955,7 +959,7 @@ class Match_HTMLOUT extends Match
 					echo "<div id='t${id}rotter' style='display:none;'>\n";
 					echo "<div class='tableResponsive'>\n";
 					echo "<table class='common' data-team='$id'>\n";
-					self::_print_player_row("t${id}rotter", "Raised Rotter Journeyman", '&mdash;', 'Rotter Lineman', false, array(), $DIS, $is_sevens, 0, 0, $hatOptions);
+					self::_print_player_row("t${id}rotter", "Raised Rotter Journeyman", '&mdash;', 'Rotter Lineman', false, array(), $DIS, $is_sevens, 0, 0, $hatOptions, $hatSelfOptions);
 					echo "</table></div>\n";
 					echo "</div>\n";	
 				}
@@ -967,7 +971,7 @@ class Match_HTMLOUT extends Match
 					echo "<div id='t${id}thrall' style='display:none;'>\n";
 					echo "<div class='tableResponsive'>\n";
 					echo "<table class='common' data-team='$id'>\n";
-					self::_print_player_row("t${id}thrall", "Summoned Thrall", '&mdash;', 'Thrall Lineman', false, array(), $DIS, $is_sevens, 0, 0, $hatOptions);
+					self::_print_player_row("t${id}thrall", "Summoned Thrall", '&mdash;', 'Thrall Lineman', false, array(), $DIS, $is_sevens, 0, 0, $hatOptions, $hatSelfOptions);
 					echo "</table></div>\n";
 					echo "</div>\n";	
 				}
@@ -1135,7 +1139,7 @@ class Match_HTMLOUT extends Match
 		return $opts;
 	}
 
-	protected static function _print_player_row($FS, $name, $nr, $pos, $bgcolor, $mdat, $DISABLE, $is_sevens, $skillno, $value = 0, $hatOptions = null) {
+	protected static function _print_player_row($FS, $name, $nr, $pos, $bgcolor, $mdat, $DISABLE, $is_sevens, $skillno, $value = 0, $hatOptions = null, $hatSelfOptions = array()) {
 		global $T_MOUT_REL, $T_MOUT_ACH, $T_MOUT_IR, $T_MOUT_INJ, $T_MOUT_HAT, $DEA;
 		$DIS = ($DISABLE) ? 'DISABLED' : '';
 		echo "<tr".(($bgcolor) ? " style='background-color: $bgcolor;'" : '').">\n";
@@ -1209,10 +1213,20 @@ class Match_HTMLOUT extends Match
 		$hatOptions = is_array($hatOptions) ? $hatOptions : $T_HATS;
 		$hasQualifyingInjury = isset($mdat['inj']) && !in_array($mdat['inj'], array(NONE, DEAD));
 		$hatDIS = ($DISABLE || !$hasQualifyingInjury) ? 'DISABLED' : '';
+		global $lng;
+		$selfLabel = htmlspecialchars($lng->getTrn('matches/report/hatredselfinjured'), ENT_QUOTES);
 		foreach (array($hatOptions) as $id => $hatred) {
-			echo "<td><select name='hat_$FS' $hatDIS>";
+			// data-self-label lets misc_functions.js create the "Self Injured" group itself when a Star is added client-side.
+			echo "<td><select name='hat_$FS' $hatDIS data-self-label='$selfLabel'>";
 			foreach ($hatred as $id => $hatred) {
 				echo "<option value='$id' ".((isset($mdat['hat']) && $mdat['hat'] == $id) ? 'SELECTED' : '').">$hatred</option>";
+			}
+			if (!empty($hatSelfOptions)) {
+				echo "<optgroup label='$selfLabel'>";
+				foreach ($hatSelfOptions as $sid => $shatred) {
+					echo "<option value='$sid' ".((isset($mdat['hat']) && $mdat['hat'] == $sid) ? 'SELECTED' : '').">$shatred</option>";
+				}
+				echo "</optgroup>";
 			}
 			echo "</select></td>\n";
 		}

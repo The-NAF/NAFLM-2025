@@ -24,6 +24,7 @@ class Team
     public $rdy               = 1; // Ready bool.
     public $imported          = false;
     public $is_retired        = 0;
+    public $redraft           = 0; 
     public $value = 0; public $tv = 0; # Identical.
     public $ff_bought = 0;
 
@@ -171,6 +172,21 @@ class Team
     public function setRetired($bool) {
         return mysql_query("UPDATE teams SET retired = ".(($bool) ? 1 : 0)." WHERE team_id = $this->team_id");
     }
+
+    public function setRedraft($bool) {
+        /*
+            Redraft Required. Setting it also makes the team not ready; clearing it (admin only) makes the team ready
+            again. Everything that checks "ready" (scheduling, active team lists etc.) therefore treats a team needing
+            a redraft as not ready without needing changes of its own. setReady() refuses to make it ready while set.
+        */
+        $bool = (bool) $bool;
+        if (!mysql_query("UPDATE teams SET redraft = ".(($bool) ? 1 : 0).", rdy = ".(($bool) ? 0 : 1)." WHERE team_id = $this->team_id")) {
+            return false;
+        }
+        $this->redraft = ($bool) ? 1 : 0;
+        $this->rdy     = ($bool) ? 0 : 1;
+        return true;
+    }
 	
     public function buy($thing) {
         /**
@@ -277,6 +293,10 @@ class Team
     }
 
     public function setReady($bool) {
+        // A team marked Redraft Required can't be made ready until an admin clears it (setRedraft(false)).
+        if ($bool && $this->redraft) {
+            return false;
+        }
         mysql_query("UPDATE teams SET rdy = ".(($bool) ? 1 : 0)." WHERE team_id = $this->team_id");
         $this->rdy = $bool;
         return true;
