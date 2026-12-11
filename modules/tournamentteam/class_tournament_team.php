@@ -451,7 +451,7 @@ class TournamentTeam implements ModuleInterface
 		
         // Override Prayers to Nuffle cost for tournament (before calculating team value)
 		if (isset($inducements['Prayers to Nuffle'])) {
-			$inducements['Prayers to Nuffle']['cost'] = 10000; // Standard tournament cost
+			$inducements['Prayers to Nuffle']['cost'] = 25000; // Standard tournament cost
 		}
 
         // Add inducements
@@ -496,7 +496,7 @@ class TournamentTeam implements ModuleInterface
 		// Skill validation data
 		$illegal = isset($IllegalSkillCombinations) && is_array($IllegalSkillCombinations) ? $IllegalSkillCombinations : array();
 		echo 'var skillConflicts = ' . json_encode($illegal) . ';';
-		echo 'var skillRequirements = {58:[110], 63:[110], 32:[104], 37:[91,93,95,97,106,133]};';
+		echo 'var skillRequirements = {58:[110,92], 63:[110,92], 32:[104], 37:[91,93,95,97,106,133]};';
 		
 		// Special rules and leagues data
 		echo "\n// Special rules and leagues\n";

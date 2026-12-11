@@ -1190,7 +1190,7 @@ class HTMLOUT
 			<li><a href="index.php?section=cheatsheet" >Cheat Sheet</a></li>
 			<li><a href="handler.php?type=tournamentteam&obj=builder" >Tournament Team Builder</a></li>
 			<li><a href="handler.php?type=calculator" >Dice Probability Calculator</a></li>
-			<li><a href="https://assets.warhammer-community.com/eng_20-05_blood_bowl_faq_errata-gytvlserev-ngihd3chox.pdf">BB2025 Latest FAQ & Errata</a></li>
+			<li><a href="https://assets.warhammer-community.com/eng_09-12_blood_bowl_faq_errata_designers_commentary_nov26-98nwzpmdtj-rdvqbkuvbg.pdf">BB2025 Latest FAQ & Errata</a></li>
 			<li><a href="https://www.thenaf.net/wp-content/uploads/2026/08/NAF-FAQ-for-BB2025_v20260810_A4.pdf">BB2025 NAF Tournament Clarifications</a></li>
 			<li><a href="NAFLM_2025_Coach_and_Administrator_Guide.pdf" TARGET="_blank">NAFLM Guide</a></li>
 		</ul>

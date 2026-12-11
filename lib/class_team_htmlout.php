@@ -792,8 +792,8 @@ class Team_HTMLOUT extends Team
 					
 					// Skill prerequisites (note: Throw Team-Mate is Extraordinary and can only be a default skill)
 					$skillPrerequisites = array(
-						'Bullseye' => array('Throw Team-Mate'),
-						'Strong Arm' => array('Throw Team-Mate'),
+						'Bullseye' => array('Throw Team-Mate', 'Kick Team-Mate'),
+						'Strong Arm' => array('Throw Team-Mate', 'Kick Team-Mate'),
 						'Lethal Flight' => array('Right Stuff'),
 						'Violent Innovator' => array('Bombardier', 'Ball & Chain', 'Breathe Fire', 'Chainsaw', 'Stab', 'Projectile Vomit'),
 						'Saboteur' => array('Secret Weapon')						

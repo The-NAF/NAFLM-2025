@@ -108,7 +108,7 @@ Entering 0 points for all three will hide the Additonal League points calculator
 <base_inducements>Base Inducements Only</base_inducements>
 
 <prayer_cost_title>&lt;br/&gt;&lt;b&gt;Prayers to Nuffle Cost Override&lt;/b&gt;&lt;br/&gt; Modify the cost of the Prayers to Nuffle inducement.&lt;/i&gt;</prayer_cost_title>
-<prayer_cost_help>Set a custom cost for the Prayers to Nuffle inducement for this league. Set to 0 to use the standard cost from game data (usually 10,000). This allows you to balance the cost if you find it too cheap or expensive for your league.</prayer_cost_help>
+<prayer_cost_help>Set a custom cost for the Prayers to Nuffle inducement for this league. Set to 0 to use the standard cost from game data (usually 25,000). This allows you to balance the cost if you find it too cheap or expensive for your league.</prayer_cost_help>
 <prayer_cost_note>(0 = use standard cost)</prayer_cost_note>
 
 <megastars_title>&lt;br/&gt;&lt;b&gt;Mega-Stars&lt;/b&gt;&lt;br/&gt; Disable Mega-Stars from inducements.&lt;br/&gt;&lt;i&gt;(see latest FAQ for list of which Star Players are classed as Mega-Stars)&lt;/i&gt;</megastars_title>
@@ -210,7 +210,7 @@ Si introduces 0 puntos en los tres campos, se ocultará la calculadora de Puntos
 <base_inducements_help>Marca la casilla para desactivar la disponibilidad de incentivos de fuentes distintas a las reglas principales: Casilla marcada = Desactivado.</base_inducements_help>
 <base_inducements>Solo Incentivos Base</base_inducements>
 <prayer_cost_title>&lt;br/&gt;&lt;b&gt;Anulación de Coste de Plegarias a Nuffle&lt;/b&gt;&lt;br/&gt; Modifica el coste del incentivo Plegarias a Nuffle.&lt;/i&gt;</prayer_cost_title>
-<prayer_cost_help>Establece un coste personalizado para el incentivo Plegarias a Nuffle en esta liga. Pon 0 para usar el coste estándar de los datos del juego (normalmente 10.000). Esto te permite equilibrar el coste si te parece demasiado barato o caro para tu liga.</prayer_cost_help>
+<prayer_cost_help>Establece un coste personalizado para el incentivo Plegarias a Nuffle en esta liga. Pon 0 para usar el coste estándar de los datos del juego (normalmente 25.000). Esto te permite equilibrar el coste si te parece demasiado barato o caro para tu liga.</prayer_cost_help>
 <prayer_cost_note>(0 = usar coste estándar)</prayer_cost_note>
 <megastars_title>&lt;br/&gt;&lt;b&gt;Mega-Estrellas&lt;/b&gt;&lt;br/&gt; Desactiva las Mega-Estrellas de los incentivos.&lt;br/&gt;&lt;i&gt;(consulta las últimas FAQ para ver qué Jugadores Estrella se clasifican como Mega-Estrellas)&lt;/i&gt;</megastars_title>
 <megastars_help>Marca la casilla para desactivar que las Mega-Estrellas estén disponibles como incentivos: Casilla marcada = Desactivado.</megastars_help>
@@ -307,7 +307,7 @@ Saisir 0 point pour les trois masquera le calculateur de Points de Ligue Supplé
 <base_inducements_help>Cochez la case pour désactiver la disponibilité des primes provenant de sources autres que les règles principales : Case cochée = Désactivée.</base_inducements_help>
 <base_inducements>Primes de Base Uniquement</base_inducements>
 <prayer_cost_title>&lt;br/&gt;&lt;b&gt;Coût Personnalisé des Prières à Nuffle&lt;/b&gt;&lt;br/&gt; Modifie le coût de la prime Prières à Nuffle.&lt;/i&gt;</prayer_cost_title>
-<prayer_cost_help>Définissez un coût personnalisé pour la prime Prières à Nuffle dans cette ligue. Mettez 0 pour utiliser le coût standard des données du jeu (généralement 10 000). Cela vous permet d'équilibrer le coût si vous le trouvez trop bon marché ou trop cher pour votre ligue.</prayer_cost_help>
+<prayer_cost_help>Définissez un coût personnalisé pour la prime Prières à Nuffle dans cette ligue. Mettez 0 pour utiliser le coût standard des données du jeu (généralement 25 000). Cela vous permet d'équilibrer le coût si vous le trouvez trop bon marché ou trop cher pour votre ligue.</prayer_cost_help>
 <prayer_cost_note>(0 = utiliser le coût standard)</prayer_cost_note>
 <megastars_title>&lt;br/&gt;&lt;b&gt;Méga-Stars&lt;/b&gt;&lt;br/&gt; Désactive les Méga-Stars des primes.&lt;br/&gt;&lt;i&gt;(voir la dernière FAQ pour la liste des Joueurs Vedettes classés Méga-Stars)&lt;/i&gt;</megastars_title>
 <megastars_help>Cochez la case pour désactiver la disponibilité des Méga-Stars parmi les primes : Case cochée = Désactivée.</megastars_help>
@@ -404,7 +404,7 @@ Wird für alle drei 0 Punkte eingegeben, wird der Rechner für Zusätzliche Liga
 <base_inducements_help>Kreuzen Sie das Kästchen an, um Verstärkungen aus anderen Quellen als den Hauptregeln zu deaktivieren: Angekreuzt = Deaktiviert.</base_inducements_help>
 <base_inducements>Nur Basis-Verstärkungen</base_inducements>
 <prayer_cost_title>&lt;br/&gt;&lt;b&gt;Kostenüberschreibung für Gebete an Nuffle&lt;/b&gt;&lt;br/&gt; Ändert die Kosten der Verstärkung Gebete an Nuffle.&lt;/i&gt;</prayer_cost_title>
-<prayer_cost_help>Legen Sie einen benutzerdefinierten Preis für die Verstärkung Gebete an Nuffle in dieser Liga fest. Auf 0 setzen, um den Standardpreis aus den Spieldaten zu verwenden (üblicherweise 10.000). So können Sie die Kosten anpassen, falls sie Ihnen für Ihre Liga zu günstig oder zu teuer erscheinen.</prayer_cost_help>
+<prayer_cost_help>Legen Sie einen benutzerdefinierten Preis für die Verstärkung Gebete an Nuffle in dieser Liga fest. Auf 0 setzen, um den Standardpreis aus den Spieldaten zu verwenden (üblicherweise 25.000). So können Sie die Kosten anpassen, falls sie Ihnen für Ihre Liga zu günstig oder zu teuer erscheinen.</prayer_cost_help>
 <prayer_cost_note>(0 = Standardpreis verwenden)</prayer_cost_note>
 <megastars_title>&lt;br/&gt;&lt;b&gt;Mega-Stars&lt;/b&gt;&lt;br/&gt; Deaktiviert Mega-Stars als Verstärkungen.&lt;br/&gt;&lt;i&gt;(siehe aktuelle FAQ für die Liste der Star-Spieler, die als Mega-Stars gelten)&lt;/i&gt;</megastars_title>
 <megastars_help>Kreuzen Sie das Kästchen an, um Mega-Stars als Verstärkungen zu deaktivieren: Angekreuzt = Deaktiviert.</megastars_help>
@@ -501,7 +501,7 @@ Inserendo 0 punti per tutti e tre, il calcolatore dei Punti Lega Aggiuntivi verr
 <base_inducements_help>Spunta la casella per disabilitare la disponibilità di incentivi da fonti diverse dalle regole principali: Casella spuntata = Disabilitata.</base_inducements_help>
 <base_inducements>Solo Incentivi Base</base_inducements>
 <prayer_cost_title>&lt;br/&gt;&lt;b&gt;Sovrascrittura Costo Preghiere a Nuffle&lt;/b&gt;&lt;br/&gt; Modifica il costo dell'incentivo Preghiere a Nuffle.&lt;/i&gt;</prayer_cost_title>
-<prayer_cost_help>Imposta un costo personalizzato per l'incentivo Preghiere a Nuffle in questa lega. Imposta 0 per usare il costo standard dai dati di gioco (solitamente 10.000). Questo ti permette di bilanciare il costo se lo trovi troppo economico o troppo caro per la tua lega.</prayer_cost_help>
+<prayer_cost_help>Imposta un costo personalizzato per l'incentivo Preghiere a Nuffle in questa lega. Imposta 0 per usare il costo standard dai dati di gioco (solitamente 25.000). Questo ti permette di bilanciare il costo se lo trovi troppo economico o troppo caro per la tua lega.</prayer_cost_help>
 <prayer_cost_note>(0 = usa il costo standard)</prayer_cost_note>
 <megastars_title>&lt;br/&gt;&lt;b&gt;Mega-Star&lt;/b&gt;&lt;br/&gt; Disabilita le Mega-Star dagli incentivi.&lt;br/&gt;&lt;i&gt;(consulta le ultime FAQ per l'elenco dei Giocatori Star classificati come Mega-Star)&lt;/i&gt;</megastars_title>
 <megastars_help>Spunta la casella per disabilitare la disponibilità delle Mega-Star come incentivi: Casella spuntata = Disabilitata.</megastars_help>

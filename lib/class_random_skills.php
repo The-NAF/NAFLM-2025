@@ -27,8 +27,8 @@ class BloodBowlSkillRoller {
     
     // Skill prerequisites (must have one of these skills first)
     private $skillPrerequisites = array(
-        'Bullseye' => array('Throw Team-Mate'),
-        'Strong Arm' => array('Throw Team-Mate'),
+        'Bullseye' => array('Throw Team-Mate', 'Kick Team-Mate'),
+        'Strong Arm' => array('Throw Team-Mate', 'Kick Team-Mate'),
         'Lethal Flight' => array('Right Stuff'),
         'Violent Innovator' => array('Bombardier', 'Ball & Chain', 'Breathe Fire', 'Chainsaw', 'Stab', 'Projectile Vomit'),
         'Saboteur' => array('Secret Weapon')

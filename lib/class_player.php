@@ -224,7 +224,7 @@ class Player
         $illegal_skills_arr = array_intersect_key($IllegalSkillCombinations, array_flip($current_skills)); # Array of arrays of illegal skills.
         $illegal_skills = array();
         # Flatten $illegal_skills_arr.
-		if(!in_array("110",$current_skills)) {# check if player has throw team mate.
+		if(!in_array("110",$current_skills) && !in_array("92",$current_skills)) {# check if player has throw team mate or kick team mate.
 			$illegal_skills = array_merge($illegal_skills, array('58','63'));# add strong arm and bullseye to illegal skills if they do not.
         }
 		if(!in_array("104",$current_skills)) {# check if player has right stuff.
